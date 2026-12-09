@@ -1,0 +1,7 @@
+// usage: node flick.mjs <prefix> [view ...]  -> steps.json with screenshot pairs 0.002 m apart (time frozen): b = sideways, c = forward along the view
+import { writeFileSync } from 'node:fs';
+const V = { gal: [9.6, 15.95, 26, 0, 0], galfar: [9.6, 15.95, 20, 0, 0], pier: [0.4, 1.7, -4, -0.95, 0.3], floor: [2.5, 0.9, 12, 0.3, -0.35], west: [0.4, 1.7, 30, 0, 0.16], mid: [0.4, 1.7, -4, 0, 0.2] };
+const [prefix, ...names] = process.argv.slice(2), steps = [{ wait: 2500 }];
+const cam = (v, dx, dz) => `(()=>{const c=window.__cathedral; for (const id of ['title','hud']) { const e = document.getElementById(id); if (e) e.style.display = 'none'; } const vl = document.getElementById('veil'); if (vl) vl.remove(); c.SEQ.k=1; c.applySequence(1); c.flower.B.t=1; c.flower.B.last=-1; c.chand.capture(c.renderer); c.CLOCK.frozen=true; c.CAM.auto=false; c.CAM.pos.set(${(v[0] + dx).toFixed(4)},${v[1]},${(v[2] + dz).toFixed(4)}); c.CAM.tz=${(v[2] + dz).toFixed(4)}; c.CAM.tyaw=${v[3]}; c.CAM.tpitch=${v[4]}; c.CAM.yaw=${v[3]}; c.CAM.pitch=${v[4]}; return 1;})()`;
+for (const n of (names.length ? names : ['gal', 'pier', 'floor', 'west'])) { const v = V[n]; steps.push({ eval: cam(v, 0, 0) }, { wait: 1300 }, { shot: `${prefix}_${n}_a.png` }, { eval: cam(v, 0.002, 0) }, { wait: 1300 }, { shot: `${prefix}_${n}_b.png` }, { eval: cam(v, 0, 0) }, { wait: 900 }, { shot: `${prefix}_${n}_a2.png` }, { eval: cam(v, -Math.sin(v[3]) * 0.002, -Math.cos(v[3]) * 0.002) }, { wait: 1300 }, { shot: `${prefix}_${n}_c.png` }); }
+writeFileSync('steps.json', JSON.stringify(steps));

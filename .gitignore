@@ -1,0 +1,8 @@
+shots/
+chrome-profile/
+run.log
+steps.json
+dbg.json
+check.mjs
+node_modules/
+*.log
