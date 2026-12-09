@@ -6,3 +6,7 @@ dbg.json
 check.mjs
 node_modules/
 *.log
+
+# keep the built page for static hosts
+dist/*
+!dist/index.html

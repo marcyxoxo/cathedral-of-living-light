@@ -1,0 +1,10 @@
+{
+  "name": "cathedral-of-living-light",
+  "version": "1.0.0",
+  "description": "An interactive Three.js Gothic cathedral interior with stained-glass light, a blooming flower, crimson-cloaked statues, an upper gallery and a night mode.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "private": true,
+  "type": "module"
+}
